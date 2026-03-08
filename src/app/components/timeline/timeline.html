@@ -1,0 +1,189 @@
+<div class="timeline-wrapper" (keydown)="onKeydown($event)" tabindex="0">
+  <!-- Header -->
+  <div class="timeline-header">
+    <div class="timescale-selector">
+      <span class="timescale-label">Timescale</span>
+      <div class="timescale-dropdown-trigger" (click)="toggleTimescaleDropdown()">
+        <span class="timescale-value">{{ formatTimescale(timescale) }}</span>
+        <span class="timescale-chevron" [class.open]="timescaleDropdownOpen"></span>
+      </div>
+
+      <div class="dropdown-overlay" *ngIf="timescaleDropdownOpen" (click)="closeTimescaleDropdown()"></div>
+      <div class="timescale-options" *ngIf="timescaleDropdownOpen">
+        <div
+          *ngFor="let option of timescaleOptions"
+          class="timescale-option"
+          [class.active]="option === timescale"
+          (click)="setTimescale(option)"
+        >
+          {{ formatTimescale(option) }}
+        </div>
+      </div>
+    </div>
+
+    <button class="today-btn" (click)="scrollToToday()">Today</button>
+  </div>
+
+  <!-- Grid -->
+  <div class="timeline-grid">
+    <div class="work-center-panel">
+      <div class="panel-header">Work Center</div>
+      <div
+        *ngFor="let center of workCenters; let i = index"
+        class="work-center-row"
+        [class.row-hovered]="hoveredRowIndex === i"
+        (mouseenter)="hoveredRowIndex = i"
+        (mouseleave)="hoveredRowIndex = -1"
+      >
+        <span class="work-center-name">{{ center.data.name }}</span>
+      </div>
+      <!-- Empty rows to fill space -->
+      <div *ngFor="let e of [1,2,3,4,5,6,7,8,9,10]" class="work-center-row empty-row"></div>
+    </div>
+
+    <div class="timeline-scroll-container" #scrollContainer>
+      <div class="timeline-content">
+        <div class="header-wrapper" [style.width.px]="totalTimelineWidth">
+          <!-- Today label at bottom edge of header -->
+          <div
+            class="today-label-container"
+            *ngIf="todayPosition >= 0"
+            [style.left.px]="todayPosition"
+          >
+            <div class="today-label">{{ todayLabel }}</div>
+          </div>
+
+          <!-- Today line through header -->
+          <div
+            class="today-line-header"
+            *ngIf="todayPosition >= 0"
+            [style.left.px]="todayPosition"
+          ></div>
+
+          <div class="column-headers">
+          <div
+            *ngFor="let col of timelineColumns"
+            class="column-header"
+            [style.width.px]="columnWidth"
+          >
+            {{ col.label }}
+          </div>
+          </div>
+        </div>
+
+        <div class="rows-area" [style.width.px]="totalTimelineWidth">
+          <!-- Today line -->
+          <div
+            class="today-line"
+            *ngIf="todayPosition >= 0"
+            [style.left.px]="todayPosition"
+          ></div>
+
+          <!-- Rows -->
+          <div
+            *ngFor="let center of workCenters; let i = index"
+            class="timeline-row"
+            [class.row-hovered]="hoveredRowIndex === i"
+            (click)="onTimelineRowClick($event, center)"
+            (mouseenter)="hoveredRowIndex = i"
+            (mouseleave)="hoveredRowIndex = -1"
+            (mousemove)="onRowMouseMove($event)"
+          >
+            <div class="grid-lines">
+              <div
+                *ngFor="let col of timelineColumns"
+                class="grid-line"
+                [style.width.px]="columnWidth"
+              ></div>
+            </div>
+
+            <!-- Hover box + Click to add dates label -->
+            <div
+              class="click-to-add-wrapper"
+              *ngIf="hoveredRowIndex === i"
+              [style.left.px]="hoverX"
+            >
+              <div class="click-to-add-label">Click to add dates</div>
+              <div class="click-to-add-box"></div>
+            </div>
+
+            <!-- Work order bars -->
+            <div
+              *ngFor="let order of getOrdersForCenter(center.docId)"
+              class="work-order-bar"
+              [class]="'work-order-bar status-' + getStatusClass(order.data.status)"
+              [class.small-bar]="getBarPixelWidth(order) <= 120"
+              [style.left]="getBarStyle(order).left"
+              [style.width]="getBarStyle(order).width"
+              (click)="onBarClick($event, order)"
+              (mouseenter)="onBarMouseEnter($event, order)"
+              (mousemove)="onBarMouseMove($event)"
+              (mouseleave)="onBarMouseLeave()"
+            >
+              <span class="bar-name" *ngIf="getBarPixelWidth(order) > 100">
+                {{ order.data.name }}
+              </span>
+              <span
+                class="bar-status-badge"
+                [class]="'badge-' + getStatusClass(order.data.status)"
+                *ngIf="getBarPixelWidth(order) > 80"
+              >
+                {{ formatStatus(order.data.status) }}
+              </span>
+
+              <button
+                class="bar-actions-btn"
+                *ngIf="getBarPixelWidth(order) > 120"
+                (click)="toggleActionsMenu($event, order.docId)"
+              >···</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty rows to fill space -->
+        <div *ngFor="let e of [1,2,3,4,5,6,7,8,9,10]" class="timeline-row empty-row">
+          <div class="grid-lines">
+            <div *ngFor="let col of timelineColumns" class="grid-line" [style.width.px]="columnWidth"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tooltip -->
+<div
+  class="bar-tooltip"
+  *ngIf="tooltipVisible && tooltipOrder"
+  [style.top]="tooltipStyle.top"
+  [style.left]="tooltipStyle.left"
+>
+  <div class="tooltip-name">{{ tooltipOrder.data.name }}</div>
+  <div class="tooltip-status">
+    <span class="tooltip-dot" [class]="'dot-' + tooltipOrder.data.status"></span>
+    {{ formatStatus(tooltipOrder.data.status) }}
+  </div>
+  <div class="tooltip-dates">{{ formatTooltipDate(tooltipOrder.data.startDate) }} — {{ formatTooltipDate(tooltipOrder.data.endDate) }}</div>
+</div>
+
+<!-- Actions dropdown -->
+<div class="dropdown-overlay" *ngIf="activeActionsOrderId" (click)="closeActionsMenu()"></div>
+<div
+  class="actions-dropdown"
+  *ngIf="activeActionsOrderId"
+  [style.top]="actionsDropdownStyle.top"
+  [style.left]="actionsDropdownStyle.left"
+>
+  <div class="action-item" (click)="onEditOrder($event, getOrderById(activeActionsOrderId!)!)">Edit</div>
+  <div class="action-item action-delete" (click)="onDeleteOrder($event, getOrderById(activeActionsOrderId!)!)">Delete</div>
+</div>
+
+<app-work-order-panel
+  [isOpen]="panelOpen"
+  [mode]="panelMode"
+  [workOrder]="panelWorkOrder"
+  [prefilledStartDate]="panelPrefilledStartDate"
+  [overlapError]="panelOverlapError"
+  (save)="onPanelSave($event)"
+  (close)="onPanelClose()"
+></app-work-order-panel>

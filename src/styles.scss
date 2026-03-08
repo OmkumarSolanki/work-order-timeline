@@ -1,0 +1,199 @@
+/* Import Circular Std font */
+@import url('https://naologic-com-assets.naologic.com/fonts/circular-std/circular-std.css');
+
+/* CSS Variables for our design system */
+:root {
+  /* Text colors */
+  --color-text-primary: rgba(3, 9, 41, 1);
+  --color-text-secondary: rgba(104, 113, 150, 1);
+  --color-text-header: rgba(62, 64, 219, 1);
+
+  /* Status text colors */
+  --color-status-open: rgba(0, 176, 191, 1);
+  --color-status-in-progress: rgba(62, 64, 219, 1);
+  --color-status-complete: rgba(8, 162, 104, 1);
+  --color-status-blocked: rgba(177, 54, 0, 1);
+
+  /* Status background colors (work order bars) */
+  --color-bar-open-bg: rgba(242, 254, 255, 1);
+  --color-bar-open-border: rgba(206, 251, 255, 1);
+  --color-bar-in-progress-bg: rgba(237, 238, 255, 1);
+  --color-bar-in-progress-border: rgba(222, 224, 255, 1);
+  --color-bar-complete-bg: rgba(248, 255, 243, 1);
+  --color-bar-complete-border: rgba(209, 250, 179, 1);
+  --color-bar-blocked-bg: rgba(255, 252, 241, 1);
+  --color-bar-blocked-border: rgba(255, 245, 207, 1);
+
+  /* Status badge backgrounds */
+  --color-badge-open-bg: rgba(228, 253, 255, 1);
+  --color-badge-in-progress-bg: rgba(237, 238, 255, 1);
+  --color-badge-complete-bg: rgba(232, 250, 220, 1);
+  --color-badge-blocked-bg: rgba(252, 238, 181, 1);
+
+  /* Row colors */
+  --color-row-hover: rgba(250, 251, 253, 1);
+  --color-row-alt: rgba(241, 243, 248, 0.75);
+  --color-border: rgba(230, 232, 240, 1);
+
+  /* Brand */
+  --color-primary: rgba(62, 64, 219, 1);
+  --color-primary-light: rgba(241, 243, 248, 0.75);
+
+  /* Button */
+  --color-btn-create: rgba(62, 64, 219, 1);
+  --color-click-to-add-bg: rgba(104, 113, 150, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'CircularStd-Book', 'Circular-Std', sans-serif;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* ng-select dropdown portal styles (when appendTo='body') */
+.ng-dropdown-panel {
+  z-index: 2000 !important;
+  border: 1px solid rgba(230, 232, 240, 1) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  overflow: hidden;
+
+  .ng-dropdown-panel-items {
+    .ng-option {
+      padding: 10px 16px !important;
+      font-family: 'CircularStd-Book', sans-serif !important;
+      font-size: 14px !important;
+    }
+  }
+}
+
+
+/* ngb-datepicker dropdown styles */
+ngb-datepicker.dropdown-menu {
+  z-index: 2000 !important;
+  border: 1px solid rgba(230, 232, 240, 1) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  font-family: 'CircularStd-Book', sans-serif !important;
+  background: #fff !important;
+  padding: 8px !important;
+  position: absolute !important;
+}
+
+ngb-datepicker-navigation {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 0 0 8px !important;
+}
+
+ngb-datepicker-navigation-select {
+  display: flex !important;
+  flex: 1 !important;
+  gap: 4px !important;
+  justify-content: center !important;
+
+  select.form-select {
+    font-family: 'CircularStd-Medium', sans-serif !important;
+    font-size: 13px !important;
+    border: 1px solid rgba(230, 232, 240, 1) !important;
+    border-radius: 6px !important;
+    background-color: #fff !important;
+    font-weight: 500 !important;
+    color: rgba(3, 9, 41, 1) !important;
+    padding: 4px 24px 4px 8px !important;
+    cursor: pointer !important;
+    height: auto !important;
+    -webkit-appearance: auto !important;
+    appearance: auto !important;
+
+    &:focus {
+      box-shadow: none !important;
+      border-color: rgba(62, 64, 219, 1) !important;
+      outline: none !important;
+    }
+  }
+}
+
+.ngb-dp-arrow .btn {
+  color: rgba(104, 113, 150, 1) !important;
+  padding: 0 6px !important;
+  line-height: 1 !important;
+  
+  &:hover {
+    color: rgba(62, 64, 219, 1) !important;
+  }
+
+  &:focus {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
+
+.ngb-dp-navigation-chevron {
+  border-color: currentColor !important;
+}
+
+.ngb-dp-weekdays {
+  border-bottom: 1px solid rgba(230, 232, 240, 0.5) !important;
+  background: transparent !important;
+}
+
+.ngb-dp-weekday {
+  color: rgba(104, 113, 150, 1) !important;
+  font-style: normal !important;
+  font-family: 'CircularStd-Medium', sans-serif !important;
+  font-size: 11px !important;
+  width: 2rem !important;
+}
+
+.ngb-dp-day, .ngb-dp-weekday, .ngb-dp-week-number {
+  width: 2rem !important;
+  height: 2rem !important;
+}
+
+.ngb-dp-day {
+  .btn-light {
+    border-radius: 6px !important;
+    transition: all 0.15s !important;
+    font-family: 'CircularStd-Book', sans-serif !important;
+    font-size: 13px !important;
+    width: 2rem !important;
+    height: 2rem !important;
+    padding: 0 !important;
+    line-height: 2rem !important;
+
+    &:hover {
+      background: rgba(241, 243, 248, 0.75) !important;
+      color: rgba(62, 64, 219, 1) !important;
+    }
+
+    &:focus {
+      box-shadow: none !important;
+      outline: none !important;
+    }
+  }
+
+  .bg-primary {
+    background: rgba(62, 64, 219, 1) !important;
+    border-radius: 6px !important;
+    color: #fff !important;
+  }
+}
+
+.ngb-dp-month {
+  background: transparent !important;
+}
+
+.ngb-dp-months {
+  padding-top: 4px !important;
+}

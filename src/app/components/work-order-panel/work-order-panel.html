@@ -1,0 +1,107 @@
+<div
+  class="panel-backdrop"
+  [class.open]="isOpen"
+  (click)="onBackdropClick($event)"
+>
+  <div class="panel-container" [class.open]="isOpen" (click)="$event.stopPropagation()">
+    <div class="panel-header">
+      <div class="panel-title-area">
+        <h2 class="panel-title">Work Order Details</h2>
+        <p class="panel-subtitle">Specify the dates, name and status for this order</p>
+      </div>
+      <div class="panel-actions">
+        <button class="btn-cancel" (click)="onClose()">Cancel</button>
+        <button
+          class="btn-create"
+          (click)="onSubmit()"
+          [disabled]="form.invalid"
+        >
+          {{ mode === 'edit' ? 'Save' : 'Create' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <!-- Work Order Name -->
+      <div class="form-group">
+        <label class="form-label">Work Order Name</label>
+        <input
+          type="text"
+          class="form-input"
+          [formControl]="$any(form.get('name'))"
+          placeholder="Acme Inc."
+          (keydown.enter)="$event.preventDefault()"
+        />
+        <div class="form-error"
+          *ngIf="form.get('name')?.touched && form.get('name')?.hasError('required')">
+          Name is required
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="form-group">
+        <label class="form-label">Status</label>
+        <ng-select
+          [items]="statusOptions"
+          bindLabel="label"
+          bindValue="value"
+          [formControl]="$any(form.get('status'))"
+          [clearable]="false"
+          [searchable]="false"
+          [appendTo]="'body'"
+        >
+          <ng-template ng-label-tmp let-item="item">
+            <span class="status-pill" [ngClass]="'pill-' + item.value">{{ item.label }}</span>
+          </ng-template>
+          <ng-template ng-option-tmp let-item="item">{{ item.label }}</ng-template>
+        </ng-select>
+      </div>
+
+      <!-- Start Date -->
+      <div class="form-group">
+        <label class="form-label">Start date</label>
+        <input
+          class="form-input date-display"
+          placeholder="MM.DD.YYYY"
+          [value]="formatDateDisplay(startDateModel)"
+          readonly
+          (click)="toggleStartPicker()"
+          (keydown.enter)="toggleStartPicker(); $event.preventDefault()"
+        />
+        <div class="datepicker-inline" *ngIf="startPickerOpen">
+          <ngb-datepicker
+            [ngModel]="startDateModel"
+            (dateSelect)="onStartDateSelect($event)"
+            navigation="select"
+            [showWeekNumbers]="false"
+          ></ngb-datepicker>
+        </div>
+      </div>
+
+      <!-- End Date -->
+      <div class="form-group">
+        <label class="form-label">End date</label>
+        <input
+          class="form-input date-display"
+          placeholder="MM.DD.YYYY"
+          [value]="formatDateDisplay(endDateModel)"
+          readonly
+          (click)="toggleEndPicker()"
+          (keydown.enter)="toggleEndPicker(); $event.preventDefault()"
+        />
+        <div class="datepicker-inline" *ngIf="endPickerOpen">
+          <ngb-datepicker
+            [ngModel]="endDateModel"
+            (dateSelect)="onEndDateSelect($event)"
+            navigation="select"
+            [showWeekNumbers]="false"
+          ></ngb-datepicker>
+        </div>
+      </div>
+
+      <div class="overlap-error" *ngIf="overlapError">
+        {{ overlapError }}
+      </div>
+    </div>
+  </div>
+</div>
